@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Even geduld... | Beveiligingscontrole</title>
+  <title>Just a moment...</title>
   <style>
     :root {
       --bg-color: #111111;
@@ -52,7 +52,6 @@
       line-height: 1.5;
     }
 
-    /* De verificatie-widget */
     .verify-box {
       background-color: var(--box-bg);
       border: 1px solid var(--box-border);
@@ -72,7 +71,6 @@
       gap: 14px;
     }
 
-    /* Draaiende spinner */
     .spinner {
       width: 24px;
       height: 24px;
@@ -88,7 +86,6 @@
       }
     }
 
-    /* Groen vinkje na verificatie */
     .checkmark {
       display: none;
       width: 24px;
@@ -153,7 +150,6 @@
       line-height: 1.6;
     }
 
-    /* Footer met Ray ID */
     footer {
       max-width: 620px;
       width: 100%;
@@ -175,8 +171,8 @@
 <body>
 
   <main class="container">
-    <h1 class="domain-title" id="domainDisplay">Mijn Website</h1>
-    <p class="subtitle">Controleren of de verbinding met de site veilig is...</p>
+    <h1 class="domain-title" id="domainDisplay">My Website</h1>
+    <p class="subtitle">Checking if the site connection is secure...</p>
 
     <div class="verify-box">
       <div class="verify-left">
@@ -186,7 +182,7 @@
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </div>
-        <span class="status-text" id="statusText">Browser controleren...</span>
+        <span class="status-text" id="statusText">Verifying you are human...</span>
       </div>
 
       <div class="verify-right">
@@ -196,31 +192,30 @@
           </svg>
           <span>EdgeGuard</span>
         </div>
-        <div class="privacy-links">Privacy • Voorwaarden</div>
+        <div class="privacy-links">Privacy • Terms</div>
       </div>
     </div>
 
     <p class="info-text" id="infoText">
-      Deze pagina controleert automatisch je browser voordat je wordt doorgestuurd naar de gevraagde inhoud. Dit duurt slechts enkele seconden.
+      This process is automatic. Your browser will redirect to your requested content shortly. Please allow up to a few seconds.
     </p>
   </main>
 
   <footer>
-    <div>Ray ID: <span class="ray-id" id="rayId">laden...</span></div>
-    <div>Prestaties &amp; beveiliging gecontroleerd door EdgeGuard CDN</div>
+    <div>Ray ID: <span class="ray-id" id="rayId">loading...</span></div>
+    <div>Performance &amp; security verified by EdgeGuard CDN</div>
   </footer>
 
   <script>
     // ==========================================
-    // INSTELLINGEN - PAS DEZE AAN NAAR WENS
+    // SETTINGS - EDIT THESE TO YOUR OWN DETAILS
     // ==========================================
-    const CANVA_SITE_URL = "https://hunimal-shop.my.canva.site/hunimal-animation-site";
-    const SITE_NAAM = "Hunimal Animations site"; // Naam die bovenaan wordt getoond
-    const CHECK_DUUR_MS = 3100;     // Hoe lang de spinner draait (2.6 sec)
-    const REDIRECT_NA_VINKJE_MS = 1400; // Pauze na het groene vinkje (0.9 sec)
+    const CANVA_SITE_URL = "https://JOUW-CANVA-LINK-HIER.my.canva.site";
+    const SITE_NAAM = "hunimal-animations site"; // Name shown at the top
+    const CHECK_DUUR_MS = 3100;             // Spinner duration (2.6 sec)
+    const REDIRECT_NA_VINKJE_MS = 1300;      // Pause after green checkmark (0.9 sec)
     // ==========================================
 
-    // Zet de sitenaam en een realistische random 16-karakter hex Ray ID
     document.getElementById("domainDisplay").textContent = SITE_NAAM;
     const hexChars = "0123456789abcdef";
     let randomRay = "";
@@ -229,14 +224,12 @@
     }
     document.getElementById("rayId").textContent = randomRay;
 
-    // Stap 1: Wissel na CHECK_DUUR_MS naar groen vinkje
     setTimeout(() => {
       document.getElementById("spinner").style.display = "none";
       document.getElementById("checkmark").style.display = "flex";
-      document.getElementById("statusText").textContent = "Verificatie geslaagd";
-      document.getElementById("infoText").textContent = "Verbinding is veilig. Je wordt nu doorgestuurd...";
+      document.getElementById("statusText").textContent = "Verification successful";
+      document.getElementById("infoText").textContent = "Connection is secure. Redirecting you now...";
 
-      // Stap 2: Stuur door naar je Canva-site
       setTimeout(() => {
         window.location.href = CANVA_SITE_URL;
       }, REDIRECT_NA_VINKJE_MS);
